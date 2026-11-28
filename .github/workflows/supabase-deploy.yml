@@ -1,0 +1,27 @@
+name: Supabase deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      RESET_SIGNING_KEY_B64: ${{ secrets.RESET_SIGNING_KEY_B64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - run: npm install -g supabase@latest
+      - run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
+      - run: supabase db push --remote --password "$SUPABASE_DB_PASSWORD"
+      - run: supabase secrets set RESET_SIGNING_KEY_B64="$RESET_SIGNING_KEY_B64" --remote --yes
+      - run: supabase functions deploy api --remote --no-verify-jwt

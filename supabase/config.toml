@@ -1,0 +1,44 @@
+[project]
+name = "frzy-control"
+database_version = "15"
+
+[api]
+enabled = true
+max_rows = 1000
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = []
+
+[realtime]
+enabled = true
+max_bytes_per_second = 1000000
+max_channels_per_client = 128
+max_joins_per_second = 500
+max_presence_events_per_second = 100
+max_presence_events_per_client = 300
+max_concurrent_users = 200000
+presence_max_interval = 30000
+presence_min_interval = 1000
+max_event_overhead = 2048
+event_text_size_limit = 8000
+ws_per_message_deflate = true
+allowed_origin_patterns = []
+timeout_sec = 3
+max_message_size = 500000
+
+[realtime.ipv4_deny_tokens]
+
+[storage]
+enabled = true
+file_size_limit = 52428800
+s3_host = "s3.amazonaws.com"
+s3_protocol = "https"
+s3_force_path_style = false
+
+[functions.api]
+verify_jwt = false
+import_map = "file:///functions/api/import_map.json"
+timeout_sec = 10
+memory_limit_mb = 1024

@@ -1,0 +1,22 @@
+[versions]
+kotlin = "1.9.10"
+compose = "1.5.4"
+android_gradle_plugin = "8.1.0"
+androidx_appcompat = "1.6.1"
+androidx_core = "1.12.0"
+androidx_lifecycle = "2.6.1"
+androidx_room = "2.5.2"
+androidx_work = "2.8.1"
+google_play_services = "21.0.1"
+retrofit = "2.9.0"
+okhttp = "4.11.0"
+
+[libraries]
+kotlin_stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }
+compose_ui = { group = "androidx.compose.ui", name = "ui", version.ref = "compose" }
+compose_material3 = { group = "androidx.compose.material3", name = "material3", version = "1.1.1" }
+androidx_appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "androidx_appcompat" }
+androidx_core = { group = "androidx.core", name = "core", version.ref = "androidx_core" }
+androidx_room = { group = "androidx.room", name = "room-runtime", version.ref = "androidx_room" }
+androidx_work = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "androidx_work" }
+google_play_location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "google_play_services" }

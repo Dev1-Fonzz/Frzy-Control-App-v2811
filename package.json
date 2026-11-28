@@ -1,0 +1,13 @@
+{
+  "name": "frzy-control",
+  "version": "3.0.0",
+  "description": "Remote device control platform",
+  "type": "module",
+  "scripts": {
+    "test": "node --test supabase/tests-node/*.test.js",
+    "deploy:supabase": "supabase db push --remote && supabase functions deploy api --remote"
+  },
+  "keywords": ["remote", "control", "android"],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,27 @@
+{
+  "dashboard": {
+    "title": "Frzy Control Monitor",
+    "panels": [
+      {
+        "title": "Command Execution Rate",
+        "targets": [{"expr": "rate(commands_executed_total[5m])"}]
+      },
+      {
+        "title": "Sync Success Rate",
+        "targets": [{"expr": "sync_success_ratio"}]
+      },
+      {
+        "title": "API Latency",
+        "targets": [{"expr": "api_request_duration_seconds"}]
+      },
+      {
+        "title": "Device Online Status",
+        "targets": [{"expr": "devices_online_count"}]
+      },
+      {
+        "title": "Error Rate",
+        "targets": [{"expr": "rate(errors_total[5m])"}]
+      }
+    ]
+  }
+}
